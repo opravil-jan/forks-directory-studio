@@ -1,5 +1,25 @@
 # Test Lab
 
+## Running all tests in containers
+
+The scripts in this directory start the test servers and run the build with all tests, including
+the UI tests, in a build image with a JDK, Maven, Xvfb and a window manager. They need only docker
+or podman (set `CONTAINER_ENGINE=podman`); no `/etc/hosts` entries are needed.
+
+```
+tools/testlab/start.sh       # Kerby, OpenLDAP and 389ds on the network studio-testlab
+tools/testlab/run.sh 21      # build tools/testlab/build-image for JDK 21, run run-tests.sh in it
+tools/testlab/stop.sh        # remove the containers and the network
+```
+
+`run.sh` runs the container with your uid and mounts the repository and your local Maven repository
+(`MAVEN_REPO`, default `~/.m2/repository`); on SELinux hosts both are relabeled (`:z`). Test reports
+are in `*/target/surefire-reports`, UI test screenshots in `tests/test.integration.ui/screenshots`.
+
+`run-tests.sh` is the part that runs inside the build image; the Jenkinsfile starts the servers
+itself and calls only this script. It fails before the build if a server is not reachable, because
+the integration tests would otherwise skip themselves and the build would look green.
+
 ## Host preparation
 
 To be able to access the services with their FQDN add aliases to the `/etc/hosts`. 
