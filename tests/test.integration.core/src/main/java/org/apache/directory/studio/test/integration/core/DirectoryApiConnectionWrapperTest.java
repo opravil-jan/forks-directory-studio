@@ -449,7 +449,7 @@ public class DirectoryApiConnectionWrapperTest
         StudioProgressMonitor monitor = getProgressMonitor();
         Connection connection = getConnection( monitor, ldapServer, "user.1", "password" );
         connection.setAuthMethod( AuthenticationMethod.SASL_DIGEST_MD5 );
-        connection.getConnectionParameter().setSaslQop( SaslQoP.AUTH_CONF );
+        connection.getConnectionParameter().setSaslQop( saslQoP );
 
         assertFalse( connectionWrapper.isConnected() );
 
