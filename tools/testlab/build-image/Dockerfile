@@ -27,7 +27,7 @@ FROM maven:3.9.16-eclipse-temurin-${JDK}-noble
 
 RUN apt-get -q update \
   && DEBIAN_FRONTEND=noninteractive apt-get -q install -y --no-install-recommends \
-       libgtk-3-0t64 libxtst6 xvfb xauth metacity dbus dbus-x11 fonts-dejavu-core krb5-user \
+       libgtk-3-0t64 libxtst6 xvfb xauth metacity dbus dbus-x11 fonts-dejavu-core krb5-user libnss-wrapper \
   && rm -rf /var/lib/apt/lists/*
 
 # The Maven image's entrypoint copies settings into $HOME/.m2. CI runs the container under the

@@ -42,6 +42,14 @@ if [[ -z "${HOME:-}" || ! -w "${HOME}" ]]; then
 fi
 printf 'HOME=%s\n' "$HOME"
 
+# dbus-daemon refuses to start for a uid without a passwd entry. Give it one through nss_wrapper
+# instead of writing to /etc/passwd.
+if ! getent passwd "$(id -u)" >/dev/null; then
+  printf 'build:x:%s:%s:build:%s:/bin/bash\n' "$(id -u)" "$(id -g)" "$HOME" >"$HOME/passwd"
+  printf 'build:x:%s:\n' "$(id -g)" >"$HOME/group"
+  export NSS_WRAPPER_PASSWD="$HOME/passwd" NSS_WRAPPER_GROUP="$HOME/group" LD_PRELOAD=libnss_wrapper.so
+fi
+
 # The integration tests skip themselves when a server is not reachable, which would turn a
 # broken test lab into a green build. Fail instead.
 wait_for() {
