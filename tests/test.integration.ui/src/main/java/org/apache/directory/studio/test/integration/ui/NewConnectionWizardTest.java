@@ -515,7 +515,9 @@ public class NewConnectionWizardTest extends AbstractTestBase
 
 
     @ParameterizedTest
-    @LdapServersSource(except = LdapServerType.ApacheDS, reason = "Bug in SASL filter in ApacheDS 2.0.0.M26.")
+    @LdapServersSource(except =
+        { LdapServerType.ApacheDS, LdapServerType.Fedora389ds }, reason = "Bug in SASL filter in ApacheDS 2.0.0.M26. "
+            + "DIRSTUDIO-1356: Cyrus SASL in the 389ds test image cannot use 3DES for DIGEST-MD5 auth-conf")
     public void testCreateConnectionNoEncryptionSaslDigestMd5AuthConfOK( TestLdapServer server )
     {
         // Configure OpenLDAP with ssf=128 (128 allows RC4, Blowfish and other modern strong ciphers)
@@ -763,7 +765,9 @@ public class NewConnectionWizardTest extends AbstractTestBase
 
 
     @ParameterizedTest
-    @LdapServersSource(except = LdapServerType.ApacheDS, reason = "Bug in SASL filter in ApacheDS 2.0.0.M26.")
+    @LdapServersSource(except =
+        { LdapServerType.ApacheDS, LdapServerType.Fedora389ds }, reason = "Bug in SASL filter in ApacheDS 2.0.0.M26. "
+            + "DIRSTUDIO-1356: Cyrus SASL in the 389ds test image cannot use 3DES for DIGEST-MD5 auth-conf")
     public void testCreateConnectionLdapsEncryptionSaslDigestMd5AuthConfOk( TestLdapServer server )
     {
         setConnectionParameters( server, EncryptionMethod.LDAPS );
