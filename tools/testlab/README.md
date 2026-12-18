@@ -9,6 +9,7 @@ or podman (set `CONTAINER_ENGINE=podman`); no `/etc/hosts` entries are needed.
 ```
 tools/testlab/start.sh       # Kerby, OpenLDAP and 389ds on the network studio-testlab
 tools/testlab/run.sh 21      # build tools/testlab/build-image for JDK 21, run run-tests.sh in it
+tools/testlab/logs.sh DIR    # save container state and server logs to DIR, before stop.sh
 tools/testlab/stop.sh        # remove the containers and the network
 ```
 

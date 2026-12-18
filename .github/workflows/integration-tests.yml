@@ -34,7 +34,10 @@ jobs:
         run: tools/testlab/start.sh
       - name: Build and run all tests
         run: tools/testlab/run.sh 21
-      - name: Upload test reports and UI test screenshots
+      - name: Save the test lab server logs
+        if: failure()
+        run: tools/testlab/logs.sh target/testlab-logs
+      - name: Upload test reports, UI test screenshots and server logs
         if: failure()
         uses: actions/upload-artifact@5d5d22a31266ced268874388b861e4b58bb5c2f3 # v4.3.1
         with:
@@ -42,6 +45,7 @@ jobs:
           path: |
             **/target/surefire-reports/
             tests/test.integration.ui/screenshots/
+            target/testlab-logs/
           if-no-files-found: ignore
       - name: Stop the test lab servers
         if: always()
