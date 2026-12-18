@@ -57,9 +57,11 @@ run fedora389ds "${krb5[@]}" -e DS_DM_PASSWORD=admin 389ds/dirsrv:2.2 bash -c '
   zypper --non-interactive install --no-recommends --replacefiles cyrus-sasl-crammd5 cyrus-sasl-digestmd5 cyrus-sasl-gssapi
   set -m
   /usr/lib/dirsrv/dscontainer -r &
-  while ! /usr/lib/dirsrv/dscontainer -H; do sleep 5; done
-  sleep 5
-  /usr/sbin/dsconf localhost backend create --suffix dc=example,dc=org --be-name example
+  # The health check can pass while the instance setup still restarts the server, so retry the
+  # backend creation until the suffix exists; wait_until below gives up after its deadline.
+  until /usr/sbin/dsconf localhost backend suffix list 2>/dev/null | grep -qi "dc=example,dc=org"; do
+    /usr/sbin/dsconf localhost backend create --suffix dc=example,dc=org --be-name example || sleep 5
+  done
   fg'
 
 # Waits until a command succeeds in a container, for up to 300 seconds.
