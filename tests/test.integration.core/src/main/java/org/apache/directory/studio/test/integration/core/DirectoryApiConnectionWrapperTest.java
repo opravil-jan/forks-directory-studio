@@ -411,6 +411,13 @@ public class DirectoryApiConnectionWrapperTest
 
 
     /**
+     * For auth-conf the Java DIGEST-MD5 client picks the 3DES cipher, which the Cyrus SASL DIGEST-MD5
+     * plugin in the 389ds test image cannot initialize on OpenSSL 3 ("failed to init cipher '3des'").
+     */
+    private static final String FEDORA_389DS_NO_3DES = "DIRSTUDIO-1356: Cyrus SASL in the 389ds test image cannot use 3DES for DIGEST-MD5 auth-conf";
+
+
+    /**
      * Test binding to the server using SASL auth and no encryption.
      */
     @ParameterizedTest
@@ -436,7 +443,7 @@ public class DirectoryApiConnectionWrapperTest
      * Test binding to the server using SASL auth-conf and no encryption.
      */
     @ParameterizedTest
-    @LdapServersSource(mode = Mode.All, except = LdapServerType.Fedora389ds)
+    @LdapServersSource(mode = Mode.All, except = LdapServerType.Fedora389ds, reason = FEDORA_389DS_NO_3DES)
     public void testSaslDigestMd5BindAuthConfPlain( TestLdapServer ldapServer )
     {
         testSaslDigestMd5BindPlain( ldapServer, SaslQoP.AUTH_CONF );
@@ -449,7 +456,7 @@ public class DirectoryApiConnectionWrapperTest
         StudioProgressMonitor monitor = getProgressMonitor();
         Connection connection = getConnection( monitor, ldapServer, "user.1", "password" );
         connection.setAuthMethod( AuthenticationMethod.SASL_DIGEST_MD5 );
-        connection.getConnectionParameter().setSaslQop( SaslQoP.AUTH_CONF );
+        connection.getConnectionParameter().setSaslQop( saslQoP );
 
         assertFalse( connectionWrapper.isConnected() );
 
@@ -519,7 +526,7 @@ public class DirectoryApiConnectionWrapperTest
      * Test binding to the server using SASL auth-conf and ldaps:// encryption.
      */
     @ParameterizedTest
-    @LdapServersSource(mode = Mode.All)
+    @LdapServersSource(mode = Mode.All, except = LdapServerType.Fedora389ds, reason = FEDORA_389DS_NO_3DES)
     public void testSaslDigestMd5BindAuthConfLdaps( TestLdapServer ldapServer )
     {
         testSaslDigestMd5BindLdaps( ldapServer, SaslQoP.AUTH_CONF );
@@ -579,7 +586,7 @@ public class DirectoryApiConnectionWrapperTest
      * Test binding to the server using SASL auth-conf and StartTLS encryption.
      */
     @ParameterizedTest
-    @LdapServersSource(mode = Mode.All)
+    @LdapServersSource(mode = Mode.All, except = LdapServerType.Fedora389ds, reason = FEDORA_389DS_NO_3DES)
     public void testSaslDigestMd5BindAuthConfStartTls( TestLdapServer ldapServer )
     {
         testSaslDigestMd5BindStartTls( ldapServer, SaslQoP.AUTH_CONF );

@@ -70,6 +70,7 @@ import org.apache.directory.studio.test.integration.ui.utils.Characters;
 import org.apache.directory.studio.test.integration.ui.utils.JobWatcher;
 import org.apache.directory.studio.test.integration.ui.utils.ResourceUtils;
 import org.eclipse.swtbot.swt.finder.utils.SWTUtils;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 
 
@@ -296,6 +297,7 @@ public class EntryEditorTest extends AbstractTestBase
     /**
      * DIRSTUDIO-483: DN Editor escapes all non-ascii characters
      */
+    @Disabled("DIRSTUDIO-1357: since #112 the DN editor for a new value has no DN field or Browse button")
     @ParameterizedTest
     @LdapServersSource
     public void testDnValueEditor( TestLdapServer server ) throws Exception

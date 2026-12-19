@@ -1,0 +1,6 @@
+plugins/bad/plugin.xml: plugin-key: %Missing_category
+plugins/bad/plugin_de.properties: encoding: line 4: non-ASCII byte in a file read as ISO-8859-1
+plugins/bad/src/main/java/org/bad/User.java: messages-key: Missing.Key
+plugins/bad/src/main/java/org/bad/messages_de.properties: placeholder: Delete.Confirm: base {0}, translation {0} {1}
+plugins/bad/src/main/java/org/bad/messages_de.properties: stale-key: Old.Key
+plugins/bad/src/main/java/org/bad/messages_fr.properties: syntax: Malformed \uxxxx encoding.

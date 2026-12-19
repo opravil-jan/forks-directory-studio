@@ -50,6 +50,7 @@ import org.apache.directory.studio.test.integration.ui.bots.SubtreeSpecification
 import org.apache.directory.studio.test.integration.ui.utils.ResourceUtils;
 import org.eclipse.swtbot.swt.finder.exceptions.WidgetNotFoundException;
 import org.eclipse.swtbot.swt.finder.utils.SWTUtils;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 
 
@@ -241,6 +242,7 @@ public class NewEntryWizardTest extends AbstractTestBase
     }
 
 
+    @Disabled("DIRSTUDIO-1357: since #112 the DN editor for a new value has no DN field or Browse button")
     @ParameterizedTest
     @LdapServersSource
     public void testCreateAliasEntry( TestLdapServer server ) throws Exception

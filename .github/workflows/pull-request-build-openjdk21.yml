@@ -37,6 +37,8 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+      - name: Check translations
+        run: java tools/i18n/CheckMessages.java .
       - name: Build with Apache Maven
         run: mvn -f pom-first.xml -U clean install  && mvn clean install 
     env: 
