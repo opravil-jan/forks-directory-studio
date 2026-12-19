@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture for tools/i18n/CheckMessages.java (Apache License 2.0). -->
+<plugin>
+   <extension point="org.eclipse.ui.views">
+      <view id="org.bad.view" name="%View_name" category="%Missing_category" />
+   </extension>
+</plugin>
